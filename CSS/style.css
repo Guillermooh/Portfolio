@@ -6,25 +6,22 @@
   --color-fondo: #9792E3;
 }
 
-
-
 * {
   margin: 0;
   padding: 0;
-
+  box-sizing: border-box; 
 }
 
 body {
-  overflow: visible;
+  overflow-x: hidden;
   background-color: #000;
   color: var(--color-texto);
   font-family: Arial, sans-serif;
-  width: 100%;
-  background-image: url("/Semana 3/Porfolio/IMG/Cielo-estrelladoimage-from-torange_biz-free-photobank.jpg");
+  width: 100%; 
+  background-image: url("IMG/Cielo-estrelladoimage-from-torange_biz-free-photobank.jpg");
   background-size: cover;
   background-attachment: fixed;
 }
-
 
 header {
   background-color: var(--color-primario);
@@ -48,38 +45,32 @@ nav {
   height: 10vh;
 }
 
-
 .navbar-right {
   margin-left: auto;
   margin-right: 5vw;
   display: flex;
 }
 
-
-.menu>a {
+.menu > a {
   text-decoration: none;
   color: var(--color-titulos);
   display: inline-block;
-  padding: 5vw;
+  padding: 1rem; 
   outline: none;
   transition: transform 0.3s ease, text-shadow 0.4s ease;
 }
 
-
-
-.menu>a:hover {
+.menu > a:hover {
   color: var(--color-titulos);
   transform: scale(1.3);
   transition: 0.3s;
   text-shadow: black 1px 5px 3px;
 }
 
-.menu>a:active {
+.menu > a:active {
   color: var(--color-secundario);
   transform: scale(1.4);
   transition: 0.1s;
-
-
 }
 
 main {
@@ -92,46 +83,41 @@ main {
 #inicio {
   background-image: url("/Semana 3/Porfolio/IMG/1366_2000.jpeg");
   opacity: 0.7;
-  width: 90vw;
+  width: 90%;
   border-radius: 30px;
-  box-shadow: #6b06a5 0px 20px 25px -5px, #5e0592ea 0px 10px 10px -5px;
   display: flex;
   align-items: center;
   flex-direction: column;
-  background-color: var(--color-primario);
+  text-shadow: var(--color-titulos) 1px 2px 10px;
 }
 
 .bienvenido {
   font-size: 4vw;
   color: var(--color-titulos);
-  margin-top: 15vh;
+  margin-top: 2vh;
 }
 
 .nombre {
   font-size: 5vw;
   color: var(--color-titulos);
-  margin-top: 2vh;
-  text-shadow: black 1px 6px 1px;
+  text-shadow: var(--color-titulos) 1px 2px 10px;;
   text-decoration: none;
 }
 
 section {
-  height: 100vh;
+  height: auto;
   margin-top: 5vh;
   display: block;
-  margin-bottom: 5vh;
+  margin-bottom: 10vh;
 }
 
 #inicio a {
-
   transition: transform 0.3s ease;
 }
 
 #inicio a:hover {
   transform: scale(1.05);
 }
-
-
 
 #sobre-mi {
   color: white;
@@ -140,7 +126,6 @@ section {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-
 }
 
 #sobre-mi h1 {
@@ -155,20 +140,19 @@ section {
 }
 
 #proyectos {
-
   display: flex;
   flex-direction: column;
-  height: 100%;
   width: 100%;
   justify-content: center;
   align-items: center;
-
 }
 
 .preview-img {
   width: 100%;
-  height: 100%;
+  max-width: 100%; 
+  height: auto; 
   object-fit: cover;
+  display: block;
 }
 
 #proyectos h2 {
@@ -179,13 +163,10 @@ section {
 
 .container {
   margin: auto;
-  width: 70vw;
-  height: 100%;
+  width: 90%; 
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  grid-template-rows: repeat(2, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
   gap: 20px;
-
 }
 
 .project {
@@ -203,7 +184,8 @@ section {
 .project:hover {
   transform: scale(1.05);
   transition: transform 0.3s ease-in-out, box-shadow 0.4s ease-in-out;
-  box-shadow: rgba(50, 50, 93, 0.25) 0px 50px 100px -20px, rgba(0, 0, 0, 0.3) 0px 30px 60px -30px;
+  box-shadow: rgba(50, 50, 93, 0.25) 0px 50px 100px -20px,
+    rgba(0, 0, 0, 0.3) 0px 30px 60px -30px;
 }
 
 .info {
@@ -212,8 +194,6 @@ section {
   display: flex;
   flex-direction: column;
 }
-
-
 
 .project h3 {
   color: white;
@@ -244,14 +224,11 @@ section {
   text-decoration: none;
   border-radius: 6px;
   transition: transform 0.3s ease;
-
 }
 
 .ver:hover {
   transform: scale(1.05);
 }
-
-
 
 footer {
   background-color: var(--color-primario);
@@ -266,7 +243,6 @@ footer {
   padding: 1rem 0;
   gap: 20px;
 }
-
 
 .contacto {
   max-width: 600px;
@@ -317,3 +293,197 @@ footer {
 .form-contacto button:hover {
   background: #6600a1;
 }
+
+@media (max-width: 768px) {
+  .contacto {
+    width: 90%;
+  }
+
+  #sobre-mi p {
+    width: 90%;
+    font-size: 2vw;
+  }
+
+  .form-contacto input,
+  .form-contacto textarea {
+    width: 90%;
+  }
+
+  .form-contacto button {
+    width: 40vw;
+  }
+
+  section {
+    margin-bottom: 2vh;
+  }
+
+  nav {
+    height: auto;
+    padding: 10px 0;
+    flex-direction: column;
+  }
+
+  .menu > a {
+    padding: 0.5rem 1rem;
+  }
+  /* =========================
+   Laptop
+   ========================= */
+@media (max-width: 1024px) {
+  nav {
+    padding: 0 1rem;
+    height: auto;
+  }
+
+  .navbar-right {
+    margin-right: 1rem;
+  }
+
+  .menu > a {
+    padding: 0.75rem 1rem;
+  }
+
+  #inicio {
+    width: 95%;
+    border-radius: 20px;
+  }
+
+  
+  #proyectos h2 {
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    margin-bottom: 3rem;
+  }
+
+  #sobre-mi p {
+    
+    font-size: clamp(1rem, 1.8vw, 1.125rem);
+    width: min(90%, 800px);
+    padding: 16px;
+  }
+
+  .project h3 {
+    font-size: clamp(1rem, 2.2vw, 1.25rem);
+  }
+
+  .container {
+    width: min(95%, 1000px);
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+  }
+}
+
+/* =========================
+   Tablet
+   ========================= */
+@media (max-width: 768px) {
+  
+  body {
+    background-attachment: scroll;
+  }
+
+  nav {
+    height: auto;
+    padding: 10px 0;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .navbar-right {
+    margin: 0;
+  }
+
+  .menu > a {
+    padding: 0.5rem 0.75rem;
+  }
+
+  .bienvenido {
+    font-size: clamp(1.25rem, 6vw, 2rem);
+  }
+
+  .nombre {
+    font-size: clamp(1.5rem, 7vw, 2.2rem);
+  }
+
+  #proyectos h2 {
+    font-size: clamp(1.25rem, 6vw, 1.75rem);
+    margin-bottom: 2rem;
+  }
+
+  .container {
+    width: 92%;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .contacto {
+    width: 92%;
+    padding: 24px 16px;
+  }
+
+  .form-contacto input,
+  .form-contacto textarea {
+    width: 100%;
+  }
+
+  .form-contacto button {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  section {
+    margin-bottom: 2vh;
+  }
+}
+
+/* =========================
+   Celular
+   ========================= */
+@media (max-width: 480px) {
+  
+
+  .navbar-right, nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem;
+  }
+
+  .menu > a {
+    padding: 0.5rem 0.75rem;
+  }
+
+  
+  .container {
+    width: 92%;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  
+  .ver {
+    position: static;
+    margin: 0.5rem 0;
+    align-self: center;
+  }
+
+  #sobre-mi h1 {
+    font-size: clamp(1.25rem, 8vw, 1.75rem);
+  }
+
+  #sobre-mi p {
+    font-size: clamp(0.95rem, 3.8vw, 1rem);
+    padding: 12px;
+    width: 92%;
+  }
+
+  .iconos img {
+    width: 20px;
+    height: 20px;
+  }
+
+  footer {
+    flex-direction: column;
+    gap: 8px;
+    padding: 1rem;
+    text-align: center;
+  }
+}
+}}
